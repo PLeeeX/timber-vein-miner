@@ -9,9 +9,12 @@ import com.timbervein.config.TimberVeinConfig;
 import com.timbervein.config.TimberVeinConfigManager;
 import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.metadata.version.VersionPredicate;
+import net.minecraft.SharedConstants;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.PermissionSet;
 
 import java.nio.charset.StandardCharsets;
@@ -142,6 +145,8 @@ public final class TimberVeinVerificationSuite {
 	}
 
 	private static void testCommandRegistrationAndPermissions() {
+		SharedConstants.tryDetectVersion();
+		Bootstrap.bootStrap();
 		CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
 		TimberVeinCommand.registerCommands(dispatcher, null, Commands.CommandSelection.INTEGRATED);
 
@@ -156,7 +161,10 @@ public final class TimberVeinVerificationSuite {
 		assertFalse(TimberVeinCommand.hasOperatorPermission((PermissionSet) null), "Null permission set denied");
 		assertFalse(TimberVeinCommand.hasOperatorPermission(PermissionSet.NO_PERMISSIONS), "Non-OP denied /timbervein");
 		assertTrue(TimberVeinCommand.hasOperatorPermission(PermissionSet.ALL_PERMISSIONS), "OP allowed /timbervein");
-		assertFalse(root.canUse(null), "Brigadier requirement predicate denies null source");
+		assertTrue(root.getRequirement() instanceof PermissionProviderCheck<?>, "Brigadier requirement must be vanilla PermissionProviderCheck for MC 26.4.1+ CommandBox");
+		PermissionProviderCheck<?> providerCheck = (PermissionProviderCheck<?>) root.getRequirement();
+		assertFalse(providerCheck.test(() -> PermissionSet.NO_PERMISSIONS), "PermissionProviderCheck must deny non-OP");
+		assertTrue(providerCheck.test(() -> PermissionSet.ALL_PERMISSIONS), "PermissionProviderCheck must allow OP");
 	}
 
 	private static void testLanguageKeyParity() throws Exception {

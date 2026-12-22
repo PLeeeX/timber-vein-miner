@@ -10,6 +10,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.server.permissions.Permissions;
 
@@ -46,7 +47,7 @@ public final class TimberVeinCommand {
 		}
 		dispatcher.register(
 			Commands.literal("timbervein")
-				.requires(TimberVeinCommand::hasOperatorPermission)
+				.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 				.executes(ctx -> executeStatus(ctx.getSource()))
 				.then(Commands.literal("status")
 					.executes(ctx -> executeStatus(ctx.getSource())))
