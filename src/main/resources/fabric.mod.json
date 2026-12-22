@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "timbervein",
+  "version": "${version}",
+  "name": "Timber & Vein Miner",
+  "description": "Server-authoritative tree felling (with <=3s TPS-safe leaf decay and XZ-locked log drops) and same-type ore vein mining for Fabric 26+.",
+  "authors": [
+    "yatztaki"
+  ],
+  "contact": {
+    "homepage": "https://github.com/PLeeeX/timber-vein-miner",
+    "sources": "https://github.com/PLeeeX/timber-vein-miner",
+    "issues": "https://github.com/PLeeeX/timber-vein-miner/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/timbervein/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.timbervein.TimberVeinMod"
+    ],
+    "server": [
+      "com.timbervein.TimberVeinServerMod"
+    ],
+    "client": [
+      "com.timbervein.client.TimberVeinClientMod"
+    ]
+  },
+  "mixins": [
+    "timbervein.mixins.json",
+    {
+      "config": "timbervein.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=26.1 <27.0",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mod.timbervein.name": "木こり＆一括採掘 (Timber & Vein Miner)",
+  "command.timbervein.header": "=== 木こり＆一括採掘 Config ステータス ===",
+  "command.timbervein.timber": "木こり: %s (最大原木数: %s, 斧必須: %s, 原木XZ固定: %s)",
+  "command.timbervein.leaf_decay": "葉の自然崩壊: %s (目標時間: %s tick / %s秒, 1本毎上限/tick: %s, 全体上限/tick: %s, 処理中タスク: %s)",
+  "command.timbervein.vein": "鉱石一括採掘: %s (最大鉱石数: %s, 適正ツール必須: %s, 同一ブロック種のみ: 有効, 原石ブロック除外: %s)",
+  "command.timbervein.sneak": "スニーク発動条件: %s (スニーク反転: %s)",
+  "command.timbervein.durability": "ツール耐久設定: 破壊数分消費=%s, ツール破損防止=%s",
+  "command.timbervein.ore_targets": "対象鉱石設定: タグ %s 件 / 個別ブロック %s 件 / 除外ブロック %s 件",
+  "command.timbervein.reloaded": "設定ファイルを再読み込みしました: %s",
+  "command.timbervein.reload_failed": "設定ファイルの再読み込みに失敗したため、検証済みフォールバック値を維持します。",
+  "command.timbervein.enabled": "有効",
+  "command.timbervein.disabled": "無効",
+  "command.timbervein.sneak_normal": "スニーク中に発動",
+  "command.timbervein.sneak_inverted": "通常時に発動（スニークで無効化）"
+}

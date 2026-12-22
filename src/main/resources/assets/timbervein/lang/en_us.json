@@ -1,0 +1,16 @@
+{
+  "mod.timbervein.name": "Timber & Vein Miner",
+  "command.timbervein.header": "=== Timber & Vein Miner Config Status ===",
+  "command.timbervein.timber": "Timber: %s (Max Logs: %s, Require Axe: %s, XZ Drop Lock: %s)",
+  "command.timbervein.leaf_decay": "Leaf Decay: %s (Target: %s ticks / %ss, Per-Tree/Tick Cap: %s, Global/Tick Cap: %s, Active Tasks: %s)",
+  "command.timbervein.vein": "Vein Miner: %s (Max Ores: %s, Require Proper Tool: %s, Same-Block Only: true, Raw Blocks Excluded: %s)",
+  "command.timbervein.sneak": "Sneak Activation: %s (Invert Sneak: %s)",
+  "command.timbervein.durability": "Tool Durability: Per-Block Damage=%s, Prevent Tool Break=%s",
+  "command.timbervein.ore_targets": "Ore Targets: %s tags, %s explicit blocks, %s excluded blocks",
+  "command.timbervein.reloaded": "Timber & Vein Miner configuration reloaded from %s.",
+  "command.timbervein.reload_failed": "Failed to reload configuration; keeping validated fallback values.",
+  "command.timbervein.enabled": "ON",
+  "command.timbervein.disabled": "OFF",
+  "command.timbervein.sneak_normal": "Sneak to activate",
+  "command.timbervein.sneak_inverted": "Active normally (Sneak to suppress)"
+}
