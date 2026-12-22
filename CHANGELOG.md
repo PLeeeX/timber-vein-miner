@@ -9,4 +9,4 @@ All notable changes to **Timber & Vein Miner** (`timbervein`) are documented in 
 - Same-type ore vein mining respecting vanilla tool tier checks, enchantments, durability (`preventToolBreak` option), and raw ore storage block exclusion.
 - Versioned JSON config (`config/timbervein.json`, `configVersion: 1`) with validated `.bak` backup, atomic writes, boot-time recovery, bounds clamping, and configurable ore tags/blocks/exclusions.
 - OP-only `/timbervein [status|reload]` commands with English fallback text (`translatableWithFallback`) and `en_us` / `ja_jp` translations.
-- Automated `verifyLogic` verification suite and MC `26.3` cross-version bytecode audit compliance.
+- Automated `verifyLogic` verification suite and cross-version compatibility verified on Minecraft `26.3`, `26.4`, and `26.4.1` (`>=26.3 <27.0`).

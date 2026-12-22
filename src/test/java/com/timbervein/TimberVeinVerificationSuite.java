@@ -179,12 +179,13 @@ public final class TimberVeinVerificationSuite {
 	}
 
 	private static void testMinecraftVersionRangePredicate() throws Exception {
-		VersionPredicate predicate = VersionPredicate.parse(">=26.1 <27.0");
-		assertFalse(predicate.test(Version.parse("26.0")), "MC 26.0 excluded by >=26.1 <27.0");
-		assertTrue(predicate.test(Version.parse("26.1")), "MC 26.1 matched by >=26.1 <27.0");
-		assertTrue(predicate.test(Version.parse("26.3")), "MC 26.3 matched by >=26.1 <27.0");
-		assertTrue(predicate.test(Version.parse("26.4.1")), "MC 26.4.1 matched by >=26.1 <27.0");
-		assertFalse(predicate.test(Version.parse("27.0")), "MC 27.0 excluded by >=26.1 <27.0");
+		VersionPredicate predicate = VersionPredicate.parse(">=26.3 <27.0");
+		assertFalse(predicate.test(Version.parse("26.1")), "MC 26.1 excluded by >=26.3 <27.0");
+		assertFalse(predicate.test(Version.parse("26.2")), "MC 26.2 excluded by >=26.3 <27.0");
+		assertTrue(predicate.test(Version.parse("26.3")), "MC 26.3 matched by >=26.3 <27.0");
+		assertTrue(predicate.test(Version.parse("26.4")), "MC 26.4 matched by >=26.3 <27.0");
+		assertTrue(predicate.test(Version.parse("26.4.1")), "MC 26.4.1 matched by >=26.3 <27.0");
+		assertFalse(predicate.test(Version.parse("27.0")), "MC 27.0 excluded by >=26.3 <27.0");
 	}
 
 	private static void assertTrue(boolean condition, String message) {
