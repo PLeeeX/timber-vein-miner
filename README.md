@@ -1,5 +1,7 @@
 # Timber & Vein Miner (`timbervein`)
 
+> **日本語の解説・使い方ドキュメント**: [README.ja.md](README.ja.md)
+
 A server-authoritative Fabric mod for **Minecraft 26.x** (Java 25) combining **tree felling** (with TPS-safe `<= 3s` leaf decay and XZ-locked log drops) and **same-type ore vein mining** in one lightweight, configurable package.
 
 ## Key Features
